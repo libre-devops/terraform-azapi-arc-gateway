@@ -1,0 +1,14 @@
+# Secret scanning: gitleaks' default rules. Keep any allowance narrow and give its reason, so a real
+# secret beside it is still caught.
+title = "terraform-azapi-arc-gateway"
+
+[extend]
+useDefault = true
+
+# The tests' gateway name, which the generic rule reads as a key where an assertion compares
+# azapi_resource.this.name with it. It is a made-up resource name, not a credential. Only this one
+# comparison is allowed, so any other value on the line is still caught.
+[[allowlists]]
+description = "The tests' made-up gateway name"
+regexTarget = "match"
+regexes = ['''azapi_resource\.this\.name\s*==\s*"arcgw-ldo-uks-tst-001"''']
